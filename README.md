@@ -12,14 +12,13 @@ It features **real-time attendee tracking**, **optimistic UI updates**, **capaci
 - 🛠 Tech Stack  
 - 🔧 Prerequisites  
 - 📦 Installation Guide  
-- 🐳 Database Setup (Docker)  
+- 🐳 Database Setup (Docker – Single Container)  
 - 🚀 Running the Application  
 - 📁 Project Structure  
 - 🔌 API Documentation  
 - 🗄️ Database Schema  
 - 🌍 Environment Variables  
 - 🎬 Features Demo  
-- 🔄 Development Workflow  
 - 🚢 Deployment  
 - 🧪 Testing  
 - 🛠 Troubleshooting  
@@ -72,7 +71,7 @@ It features **real-time attendee tracking**, **optimistic UI updates**, **capaci
 - **Database:** PostgreSQL 16
 
 ### DevOps & Tools
-- Docker & Docker Compose
+- Docker
 - ESLint
 - npm
 
@@ -88,7 +87,7 @@ System Requirements
 
 OS: Windows / macOS / Linux
 
-RAM: 4GB (8GB recommended)
+RAM: 4GB minimum (8GB recommended)
 
 Disk: 2GB free
 
@@ -102,45 +101,56 @@ cd event-attendee-dashboard
 bash
 Copy code
 npm install
-3️⃣ Environment Setup
-Create a .env file:
+🐳 Database Setup (Docker – Single Container)
+This project uses PostgreSQL running in a Docker container (no Docker Compose).
+
+Step 1: Pull PostgreSQL Image
+bash
+Copy code
+docker pull postgres:16-alpine
+Step 2: Run PostgreSQL Container
+bash
+Copy code
+docker run -d \
+  --name event-postgres-db \
+  -e POSTGRES_USER=postgres \
+  -e POSTGRES_PASSWORD=admin \
+  -e POSTGRES_DB=eventdb \
+  -p 5433:5432 \
+  postgres:16-alpine
+Step 3: Verify Container is Running
+bash
+Copy code
+docker ps
+Expected:
+
+bash
+Copy code
+postgres:16-alpine   Up   0.0.0.0:5433->5432/tcp
+🌍 Environment Variables
+Create a .env file in the root directory:
 
 env
 Copy code
-DATABASE_URL="postgresql://postgres:postgres@localhost:5433/eventdb?schema=public"
-NEXTAUTH_SECRET="your-32-char-secret"
+DATABASE_URL="postgresql://postgres:admin@localhost:5433/eventdb"
+NEXTAUTH_SECRET="your-32-character-secret"
 Generate secret:
 
 bash
 Copy code
 openssl rand -hex 32
-🐳 Database Setup (Docker)
-Create docker-compose.yml
-yaml
-Copy code
-version: '3.8'
-
-services:
-  postgres:
-    image: postgres:16-alpine
-    container_name: event-postgres-db
-    restart: always
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: eventdb
-    ports:
-      - "5433:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-
-volumes:
-  postgres_data:
-Start Database
+🗄️ Initialize Database Schema
 bash
 Copy code
-docker-compose up -d
 npx prisma db push
+npx prisma generate
+(Optional)
+
+bash
+Copy code
+npx prisma studio
+➡️ http://localhost:5555
+
 🚀 Running the Application
 Development
 bash
@@ -176,7 +186,7 @@ Register Attendee
 bash
 Copy code
 POST /api/events/:id/attendees
-Errors handled
+Handled Errors
 
 Event full
 
@@ -209,21 +219,21 @@ model Attendee {
   @@unique([eventId, email])
 }
 🎬 Features Demo
-Create events with instant UI updates
+Instant event creation (optimistic UI)
 
-Register attendees with real-time counters
+Real-time attendee count updates
 
-Capacity auto-locks registration
+Capacity auto-locking
 
-Duplicate emails blocked
+Duplicate email prevention
 
-Skeleton loaders & toasts
+Skeleton loaders and toast notifications
 
 🚢 Deployment
 Vercel (Recommended)
-Push to GitHub
+Push project to GitHub
 
-Import repo in Vercel
+Import repository in Vercel
 
 Add environment variables
 
@@ -243,13 +253,13 @@ Page refresh persistence
 Mobile responsiveness
 
 🛠 Troubleshooting
-DB not connecting?
+Database not connecting?
 
 bash
 Copy code
 docker ps
-docker-compose up -d
-Prisma error?
+docker start event-postgres-db
+Prisma client error?
 
 bash
 Copy code
@@ -275,3 +285,9 @@ Gurmeet Singh Rathour
 📧 gurigurmeet1234567@gmail.com
 🔗 LinkedIn
 💻 GitHub
+
+<div align="center">
+⭐ Star this repository if you found it helpful!
+Made with ❤️ using Next.js · TypeScript · PostgreSQL · Docker
+
+</div> ```
