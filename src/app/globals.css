@@ -1,37 +1,3 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-/* ------------------------------
-   BASE RESET (SAFE)
---------------------------------*/
-html,
-body {
-  height: 100%;
-}
-
-body {
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-  background-color: hsl(var(--background));
-  color: hsl(var(--foreground));
-}
-
-/* DO NOT RESET MARGIN / PADDING GLOBALLY */
-/* Tailwind + shadcn handle spacing correctly */
-
-/* ------------------------------
-   SCROLLBAR (OPTIONAL NICE TOUCH)
---------------------------------*/
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #c7c7c7;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #a8a8a8;
-}

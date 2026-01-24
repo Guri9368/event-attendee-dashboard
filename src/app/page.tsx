@@ -8,6 +8,7 @@ import { EventList } from '@/components/events/event-list'
 import { AttendeeDialog } from '@/components/attendees/attendee-dialog'
 
 import { Button } from '@/components/ui/button'
+
 import {
   Dialog,
   DialogContent,

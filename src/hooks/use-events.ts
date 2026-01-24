@@ -41,6 +41,7 @@ export function useCreateEvent() {
 
       return res.json()
     },
+    //optimistic update 
     onMutate: async (newEvent) => {
       await queryClient.cancelQueries({ queryKey: ['events'] })
       
